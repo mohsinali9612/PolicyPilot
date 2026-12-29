@@ -1,0 +1,8 @@
+{
+ "detail": "[sanitized provider error message]",
+ "parameters": [
+  "price_paid",
+  "purchase_date"
+ ],
+ "reference": "https://example.invalid/source"
+}

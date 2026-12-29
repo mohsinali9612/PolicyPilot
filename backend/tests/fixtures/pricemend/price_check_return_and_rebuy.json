@@ -1,0 +1,45 @@
+{
+ "retailer_id": "[sanitized retailer_id]",
+ "name": "[sanitized name]",
+ "currency": "USD",
+ "price_paid": 100.0,
+ "current_price": 80.0,
+ "difference": 20.0,
+ "dropped": true,
+ "verdict": "return_and_rebuy",
+ "entitled_to_difference": false,
+ "amount": 20.0,
+ "claim_deadline": "2027-01-29",
+ "days_left": 33,
+ "action": "[sanitized action]",
+ "price_adjustment": {
+  "remedy": null,
+  "adjustment_window_days": null,
+  "quote": null,
+  "source": "https://example.invalid/source",
+  "read_on": "2026-11-11",
+  "rules": "[sanitized rules]",
+  "exclusions": [],
+  "once_per_item": null,
+  "excludes_prior_discount": null,
+  "excludes_final_sale": true
+ },
+ "fallback": {
+  "route": "return_and_rebuy",
+  "return_deadline": "2027-01-29",
+  "deadline_is_earliest": false,
+  "open": true,
+  "return_window_days": 40,
+  "quote": "[sanitized quote]",
+  "sources": [
+   "https://example.invalid/source"
+  ],
+  "note": null
+ },
+ "confidence": "confirmed",
+ "price_read": {
+  "from": "caller",
+  "url": null,
+  "note": "[sanitized note]"
+ }
+}

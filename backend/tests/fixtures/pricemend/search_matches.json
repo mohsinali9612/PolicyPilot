@@ -1,0 +1,17 @@
+{
+ "query": "[sanitized query]",
+ "matches": [
+  {
+   "id": "[sanitized id]",
+   "name": "[sanitized name]",
+   "country": "US",
+   "supported_in_app": true
+  },
+  {
+   "id": "[sanitized id]",
+   "name": "[sanitized name]",
+   "country": "CA",
+   "supported_in_app": true
+  }
+ ]
+}

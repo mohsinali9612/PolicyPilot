@@ -1,0 +1,16 @@
+{
+ "_meta": {
+  "io.modelcontextprotocol/serverInfo": {
+   "name": "pricemend",
+   "version": ""
+  }
+ },
+ "content": [
+  {
+   "type": "text",
+   "text": "{\"matches\": [{\"id\": \"[sanitized id]\", \"name\": \"[sanitized name]\", \"country\": \"US\", \"supported_in_app\": true}, {\"id\": \"[sanitized id]\", \"name\": \"[sanitized name]\", \"country\": \"CA\", \"supported_in_app\": true}]}"
+  }
+ ],
+ "isError": false,
+ "resultType": "complete"
+}

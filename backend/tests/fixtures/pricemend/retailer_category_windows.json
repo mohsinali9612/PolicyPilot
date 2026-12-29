@@ -1,0 +1,108 @@
+{
+ "id": "[sanitized id]",
+ "name": "[sanitized name]",
+ "country": "US",
+ "currency": "USD",
+ "remedy": "adjust",
+ "window_days": null,
+ "window_source": "varies_by_category",
+ "no_deadline": true,
+ "window_anchor": "delivered",
+ "restocking_fee": null,
+ "return_shipping_fee": null,
+ "fee_notes": null,
+ "member_window_days": null,
+ "member_tier": "[sanitized member_tier]",
+ "receipt_rule": "[sanitized receipt_rule]",
+ "opened_condition": "[sanitized opened_condition]",
+ "online_vs_instore": "[sanitized online_vs_instore]",
+ "drop_within_days": null,
+ "applies_in_store": false,
+ "applies_online": true,
+ "excludes_prior_discount": false,
+ "excludes_final_sale": true,
+ "once_per_item": false,
+ "summary": "[sanitized summary]",
+ "exclusions": [],
+ "notes": "[sanitized notes]",
+ "confidence": "confirmed",
+ "archived_on": null,
+ "source": "hand",
+ "quote": "[sanitized quote]",
+ "price_adjustment_quote": "[sanitized price_adjustment_quote]",
+ "price_adjustment_days": 30,
+ "price_adjustment_url": "https://example.invalid/source",
+ "price_adjustment_excludes": [
+  {
+   "name": "[sanitized name]",
+   "quote": "[sanitized quote]"
+  },
+  {
+   "name": "[sanitized name]",
+   "quote": "[sanitized quote]"
+  }
+ ],
+ "price_adjustment_rules": "[sanitized price_adjustment_rules]",
+ "competitor_match": false,
+ "holiday_extension": {
+  "status": "unreadable",
+  "extended_deadline": null,
+  "purchase_from": null,
+  "purchase_to": null,
+  "restocking_fee": null,
+  "return_shipping_fee": null,
+  "source_url": null,
+  "read_on": "2026-11-29"
+ },
+ "price_adjustment_read_on": "2026-12-04",
+ "excludes_black_friday": false,
+ "stated_by_retailer": [
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]"
+ ],
+ "sources": [
+  "https://example.invalid/source"
+ ],
+ "price_checkable": true,
+ "reviewed": "2026-12-07",
+ "categories_available": [
+  "[sanitized categories_available]",
+  "[sanitized categories_available]"
+ ],
+ "category_windows": [
+  {
+   "name": "[sanitized name]",
+   "days": 90,
+   "quote": "[sanitized quote]"
+  },
+  {
+   "name": "[sanitized name]",
+   "days": 90,
+   "quote": "[sanitized quote]"
+  }
+ ],
+ "source_watch": {
+  "pages": [
+   {
+    "covers": "return_policy",
+    "url": "https://example.invalid/source",
+    "status": "not_machine_readable",
+    "last_checked": null,
+    "page_changed_on": null
+   },
+   {
+    "covers": "price_adjustment",
+    "url": "https://example.invalid/source",
+    "status": "not_machine_readable",
+    "last_checked": null,
+    "page_changed_on": null
+   }
+  ],
+  "meaning": "[sanitized meaning]"
+ }
+}

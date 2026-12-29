@@ -1,0 +1,33 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local working files, not part of the project
+CLAUDE_CODE_IMPLEMENTATION_PROMPT.md
+IMPLEMENTATION_HANDOFF_PROMPT.md
+docs/PACK_MANIFEST.json
+.claude/

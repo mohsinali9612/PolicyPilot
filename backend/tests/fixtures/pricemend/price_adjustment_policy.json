@@ -1,0 +1,55 @@
+{
+ "retailers": [
+  {
+   "id": "[sanitized id]",
+   "name": "[sanitized name]",
+   "country": "US",
+   "currency": "USD",
+   "remedy": "adjust",
+   "price_adjustment_days": 14,
+   "once_per_item": false,
+   "excludes_prior_discount": false,
+   "excludes_final_sale": true,
+   "window_days": 90,
+   "confidence": "confirmed",
+   "price_adjustment_quote": "[sanitized price_adjustment_quote]",
+   "price_adjustment_rules": "[sanitized price_adjustment_rules]",
+   "price_adjustment_excludes": [
+    {
+     "name": "[sanitized name]",
+     "quote": "[sanitized quote]"
+    },
+    {
+     "name": "[sanitized name]",
+     "quote": "[sanitized quote]"
+    }
+   ],
+   "price_adjustment_url": "https://example.invalid/source",
+   "price_adjustment_read_on": "2026-12-04",
+   "quote": "[sanitized quote]",
+   "sources": [
+    "https://example.invalid/source"
+   ],
+   "reviewed": "2026-12-17",
+   "window": 14,
+   "matching_rules": "[sanitized matching_rules]",
+   "competitor_match": null,
+   "exclusions": [
+    {
+     "name": "[sanitized name]",
+     "quote": "[sanitized quote]"
+    },
+    {
+     "name": "[sanitized name]",
+     "quote": "[sanitized quote]"
+    }
+   ],
+   "adjusts": true,
+   "action": "[sanitized action]"
+  }
+ ],
+ "count": 1,
+ "adjust": 1,
+ "return_and_rebuy": 0,
+ "note": "[sanitized note]"
+}

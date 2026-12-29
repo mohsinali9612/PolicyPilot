@@ -1,0 +1,69 @@
+{
+ "store": "[sanitized store]",
+ "name": "[sanitized name]",
+ "country": "US",
+ "currency": "USD",
+ "purchased": "2026-12-20",
+ "channel": "online",
+ "item_category": null,
+ "condition": null,
+ "member_tier": null,
+ "applies": true,
+ "eligible": true,
+ "deadline": "2027-03-20",
+ "days_left": 83,
+ "expired": false,
+ "window_days": 90,
+ "window_source": "policy",
+ "standard_deadline": "2027-03-20",
+ "remedies": [
+  "return",
+  "price_adjustment"
+ ],
+ "remedy": "adjust",
+ "action": "[sanitized action]",
+ "fees": {
+  "restocking_fee": null,
+  "return_shipping_fee": null,
+  "fee_notes": null
+ },
+ "receipt_rule": "[sanitized receipt_rule]",
+ "opened_condition": "[sanitized opened_condition]",
+ "online_vs_instore": "[sanitized online_vs_instore]",
+ "price_adjustment": {
+  "adjusts": true,
+  "window_days": 14,
+  "deadline": "2027-01-03",
+  "matching_rules": "[sanitized matching_rules]",
+  "competitor_match": null,
+  "exclusions": [
+   {
+    "name": "[sanitized name]",
+    "quote": "[sanitized quote]"
+   },
+   {
+    "name": "[sanitized name]",
+    "quote": "[sanitized quote]"
+   }
+  ]
+ },
+ "holiday_extension": {
+  "status": "extended",
+  "extended_deadline": null,
+  "purchase_from": "2026-11-01",
+  "purchase_to": "2026-12-24",
+  "restocking_fee": null,
+  "return_shipping_fee": null,
+  "source_url": "https://example.invalid/source",
+  "read_on": "2026-12-02"
+ },
+ "season": null,
+ "source": {
+  "sources": [
+   "https://example.invalid/source"
+  ],
+  "confidence": "confirmed",
+  "reviewed": "2026-12-17"
+ },
+ "note": null
+}

@@ -1,0 +1,91 @@
+{
+ "id": "[sanitized id]",
+ "name": "[sanitized name]",
+ "country": "US",
+ "currency": "USD",
+ "remedy": "adjust",
+ "window_days": 90,
+ "window_source": "retailer",
+ "no_deadline": false,
+ "window_anchor": null,
+ "restocking_fee": null,
+ "return_shipping_fee": null,
+ "fee_notes": null,
+ "member_window_days": null,
+ "member_tier": "[sanitized member_tier]",
+ "receipt_rule": "[sanitized receipt_rule]",
+ "opened_condition": "[sanitized opened_condition]",
+ "online_vs_instore": "[sanitized online_vs_instore]",
+ "drop_within_days": null,
+ "applies_in_store": true,
+ "applies_online": true,
+ "excludes_prior_discount": false,
+ "excludes_final_sale": true,
+ "once_per_item": false,
+ "summary": "[sanitized summary]",
+ "exclusions": [],
+ "notes": "[sanitized notes]",
+ "confidence": "confirmed",
+ "archived_on": null,
+ "source": "hand",
+ "quote": "[sanitized quote]",
+ "price_adjustment_quote": "[sanitized price_adjustment_quote]",
+ "price_adjustment_days": 14,
+ "price_adjustment_url": "https://example.invalid/source",
+ "price_adjustment_excludes": [
+  {
+   "name": "[sanitized name]",
+   "quote": "[sanitized quote]"
+  },
+  {
+   "name": "[sanitized name]",
+   "quote": "[sanitized quote]"
+  }
+ ],
+ "price_adjustment_rules": "[sanitized price_adjustment_rules]",
+ "competitor_match": null,
+ "holiday_extension": {
+  "status": "extended",
+  "extended_deadline": null,
+  "purchase_from": "2026-11-01",
+  "purchase_to": "2026-12-24",
+  "restocking_fee": null,
+  "return_shipping_fee": null,
+  "source_url": "https://example.invalid/source",
+  "read_on": "2026-12-02"
+ },
+ "price_adjustment_read_on": "2026-12-04",
+ "excludes_black_friday": false,
+ "stated_by_retailer": [
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]",
+  "[sanitized stated_by_retailer]"
+ ],
+ "sources": [
+  "https://example.invalid/source"
+ ],
+ "price_checkable": false,
+ "reviewed": "2026-12-17",
+ "source_watch": {
+  "pages": [
+   {
+    "covers": "return_policy",
+    "url": "https://example.invalid/source",
+    "status": "quote_confirmed",
+    "last_checked": "2026-12-24",
+    "page_changed_on": null
+   },
+   {
+    "covers": "price_adjustment",
+    "url": "https://example.invalid/source",
+    "status": "no_change_seen",
+    "last_checked": "2026-12-24",
+    "page_changed_on": null
+   }
+  ],
+  "meaning": "[sanitized meaning]"
+ }
+}

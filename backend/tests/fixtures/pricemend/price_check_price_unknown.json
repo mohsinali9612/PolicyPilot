@@ -1,0 +1,54 @@
+{
+ "retailer_id": "[sanitized retailer_id]",
+ "name": "[sanitized name]",
+ "currency": "USD",
+ "price_paid": 100.0,
+ "current_price": null,
+ "difference": null,
+ "dropped": false,
+ "verdict": "price_unknown",
+ "entitled_to_difference": false,
+ "amount": null,
+ "claim_deadline": null,
+ "days_left": null,
+ "action": "[sanitized action]",
+ "price_adjustment": {
+  "remedy": "adjust",
+  "adjustment_window_days": 14,
+  "quote": "[sanitized quote]",
+  "source": "https://example.invalid/source",
+  "read_on": "2026-12-04",
+  "rules": "[sanitized rules]",
+  "exclusions": [
+   {
+    "name": "[sanitized name]",
+    "quote": "[sanitized quote]"
+   },
+   {
+    "name": "[sanitized name]",
+    "quote": "[sanitized quote]"
+   }
+  ],
+  "once_per_item": false,
+  "excludes_prior_discount": false,
+  "excludes_final_sale": true
+ },
+ "fallback": {
+  "route": "return_and_rebuy",
+  "return_deadline": "2027-03-20",
+  "deadline_is_earliest": null,
+  "open": true,
+  "return_window_days": 90,
+  "quote": null,
+  "sources": [
+   "https://example.invalid/source"
+  ],
+  "note": null
+ },
+ "confidence": "confirmed",
+ "price_read": {
+  "from": "product_url",
+  "url": "https://example.invalid/source",
+  "note": "[sanitized note]"
+ }
+}

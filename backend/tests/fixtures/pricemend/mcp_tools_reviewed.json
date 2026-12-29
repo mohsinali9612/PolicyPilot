@@ -1,0 +1,314 @@
+{
+ "discovered_names": [
+  "find_store",
+  "store_policy",
+  "return_deadline",
+  "eligibility",
+  "price_adjustment_rules",
+  "statutory_rights",
+  "check_price",
+  "price_history",
+  "parse_receipt",
+  "prepare_claim",
+  "draft_statutory_notice",
+  "merchant_score",
+  "compare_offers",
+  "start_return",
+  "match_transactions",
+  "assess_dispute",
+  "decide_dispute",
+  "checkout_guardrail",
+  "ucp_actions",
+  "evidence_bundle",
+  "underwriting_quote",
+  "route_claim",
+  "checkout_disclosure",
+  "landed_return_cost",
+  "check_recall",
+  "lookup_hts_code",
+  "search_hts_codes",
+  "import_duty",
+  "import_check",
+  "coverage"
+ ],
+ "reviewed": [
+  {
+   "name": "find_store",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "description": "Retailer display name or partial search query, e.g. 'best buy' or 'nordstrom'.",
+      "type": "string"
+     },
+     "country": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional 2-letter ISO country code filter (e.g. 'US', 'GB', 'DE', 'AE', 'JP')."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "title": "Find retailer IDs",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "store_policy",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID returned by find_store, e.g. 'best_buy', 'target', or 'lovesac_us'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "store"
+    ]
+   },
+   "annotations": {
+    "title": "Get retailer return policy",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "return_deadline",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID from find_store, e.g. 'best_buy' or 'target'.",
+      "type": "string"
+     },
+     "purchased": {
+      "description": "Purchase date in ISO-8601 format (YYYY-MM-DD), on or before today.",
+      "type": "string"
+     },
+     "channel": {
+      "default": "online",
+      "description": "Purchase channel: 'online' or 'in_store'. Defaults to 'online'.",
+      "type": "string"
+     },
+     "member": {
+      "default": false,
+      "description": "True if the shopper holds the retailer's paid loyalty tier (e.g. Best Buy Plus/Total).",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "store",
+     "purchased"
+    ]
+   },
+   "annotations": {
+    "title": "Calculate return deadline",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "eligibility",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID from find_store, e.g. 'best_buy'.",
+      "type": "string"
+     },
+     "purchase_date": {
+      "description": "Purchase date in ISO-8601 format (YYYY-MM-DD), on or before today.",
+      "type": "string"
+     },
+     "item_category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional product category (e.g. 'electronics', 'cameras', 'apparel')."
+     },
+     "condition": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional item condition: 'unopened', 'opened', or 'used'."
+     },
+     "member_tier": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Optional loyalty tier name, e.g. 'Plus', 'Total', 'Prime', or 'free'."
+     },
+     "channel": {
+      "default": "online",
+      "description": "Purchase channel: 'online' or 'in_store'. Defaults to 'online'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "store",
+     "purchase_date"
+    ]
+   },
+   "annotations": {
+    "title": "Check conditional return eligibility",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "price_adjustment_rules",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID from find_store, e.g. 'walmart', 'target', or 'best_buy'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "store"
+    ]
+   },
+   "annotations": {
+    "title": "Get price-adjustment rules",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "statutory_rights",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "country": {
+      "description": "2-letter ISO country code: US, CA, GB, DE, FR, ES, IT, NL, SE, PL, IE, CH, AU, NZ, SG, JP, AE, SA, EG, or IN.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "country"
+    ]
+   },
+   "annotations": {
+    "title": "Get statutory consumer rights",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "check_price",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID for a price_checkable retailer, e.g. 'target' or 'ikea'.",
+      "type": "string"
+     },
+     "product": {
+      "description": "Full retailer product URL or indexed SKU/article identifier.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "store",
+     "product"
+    ]
+   },
+   "annotations": {
+    "title": "Check live product price",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "price_history",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "store": {
+      "description": "Canonical store ID from find_store, e.g. 'target'.",
+      "type": "string"
+     },
+     "product": {
+      "description": "Product URL or indexed SKU/article identifier (max 300 chars).",
+      "type": "string"
+     },
+     "days": {
+      "default": 90,
+      "description": "Lookback window in days (clamped to 7-400). Defaults to 90.",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "store",
+     "product"
+    ]
+   },
+   "annotations": {
+    "title": "Get product price history",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "coverage",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "title": "Get Pricemend dataset coverage",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
