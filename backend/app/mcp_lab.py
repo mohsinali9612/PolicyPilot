@@ -23,6 +23,8 @@ log = logging.getLogger("policypilot")
 REVIEWED: dict[str, dict] = json.loads((Path(__file__).parent / "mcp_reviewed.json").read_text())
 MAX_ARGUMENT_BYTES = 2000
 MAX_CALLS_PER_MINUTE = 10
+LISTING_TTL_SECONDS = 300
+_listing: tuple[float, dict] | None = None
 # ponytail: one process-wide limiter (V1 has no sessions); key it by client if this is ever public.
 _recent: deque[float] = deque()
 
@@ -74,7 +76,22 @@ def _matches_review(name: str, schema: dict) -> bool:
     return shape(schema) == shape(REVIEWED[name])
 
 
+def _gate() -> None:
+    """Every trip to the provider's MCP server passes here."""
+    now = time.monotonic()
+    while _recent and now - _recent[0] > 60:
+        _recent.popleft()
+    if len(_recent) >= MAX_CALLS_PER_MINUTE:
+        raise AppError("busy")
+    limits.spend_provider_call()  # MCP calls use the same provider account
+    _recent.append(now)
+
+
 async def list_tools() -> dict:
+    global _listing
+    if _listing and time.monotonic() - _listing[0] < LISTING_TTL_SECONDS:
+        return _listing[1]
+    _gate()
     tools = await _with_client(_discover)
     allowed = [
         {
@@ -87,7 +104,9 @@ async def list_tools() -> dict:
         for t in tools
         if t.name in REVIEWED
     ]
-    return {"tools": allowed, "discovered_count": len(tools), "excluded_count": len(tools) - len(allowed)}
+    result = {"tools": allowed, "discovered_count": len(tools), "excluded_count": len(tools) - len(allowed)}
+    _listing = (time.monotonic(), result)
+    return result
 
 
 def _validate(schema: dict, arguments: dict) -> None:
@@ -104,13 +123,7 @@ async def execute(name: str, arguments: dict) -> dict:
         raise AppError("tool_blocked")
     # Fail bad input before touching the network; live schema is re-checked below.
     _validate(REVIEWED[name], arguments)
-    now = time.monotonic()
-    while _recent and now - _recent[0] > 60:
-        _recent.popleft()
-    if len(_recent) >= MAX_CALLS_PER_MINUTE:
-        raise AppError("busy")
-    limits.spend_provider_call()  # MCP tool calls use the same provider account
-    _recent.append(now)
+    _gate()
 
     async def run(client: Client) -> dict:
         tool = next((t for t in await _discover(client) if t.name == name), None)

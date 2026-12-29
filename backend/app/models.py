@@ -102,12 +102,13 @@ class AdjustmentTerms(BaseModel):
     rules: str | None
     competitor_match: bool | None = None
     exclusions: list[Exclusion]
+    conditions: list[str] = []
     evidence: Evidence
 
 
 class EligibilityResult(BaseModel):
     outcome: Literal["identified", "not_identified", "inconclusive"]
-    reason: Literal["within_window", "window_closed", "no_time_limit", "not_determined"]
+    reason: Literal["within_window", "window_closed", "no_time_limit", "category_needed", "not_determined"]
     retailer_id: str
     retailer_name: str
     purchase_date: str

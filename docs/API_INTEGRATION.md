@@ -181,6 +181,7 @@ Key-based access and quota; `adjustment_window_closed`; 403/5xx shapes; `channel
 - `adjustment_window_closed` observed.
 - New undocumented verdict `adjustment_window_unstated` (`entitled_to_difference: true`, no deadline): opportunity.
 - `category_windows` is returned only with `?categories=true`; the plain record has `categories_available` alone. The backend always asks for it.
-- `window_source: "season"` with a `season` object `{purchase_from, purchase_to, claim_by, replaces_window, quote, source}`: the deadline is seasonal, so `window_days` is not shown.
+- `window_source: "season"` with a `season` object `{purchase_from, purchase_to, claim_by, replaces_window, quote, source}`: `window_days` is not shown, and the season is quoted only when its `claim_by` equals the deadline.
 - A non-example retailer (`best_buy_ca`, confidence `unsourced`) maps, with most facts not provided.
 
+- Observed live 2026-12-29 (Costco, no category): `no_deadline: true`, record `window_source: "varies_by_category"`, two 90-day categories; eligibility returns `eligible: null` with `window_source: "price_adjustment"` and that date in `deadline`. The backend never shows such a date as a return deadline.

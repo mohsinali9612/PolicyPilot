@@ -56,6 +56,11 @@ async def correlate(request: Request, call_next):
     request.state.correlation_id = cid = uuid.uuid4().hex[:12]
     try:
         if request.url.path.startswith("/api/"):
+            # The limit trusts Content-Length, so refuse any body that doesn't declare one.
+            # ponytail: assumes the host's proxy forwards Content-Length; count bytes if one doesn't.
+            chunked = "transfer-encoding" in request.headers
+            if chunked or (request.method == "POST" and "content-length" not in request.headers):
+                return _error(request, AppError("invalid_request", ["body_framing"]))
             length = request.headers.get("content-length", "0")
             if not length.isdigit() or int(length) > MAX_BODY_BYTES:
                 return _error(request, AppError("invalid_request"))

@@ -22,11 +22,11 @@ export interface Retailer {
 }
 export interface Terms {
   adjusts: boolean | null; window_days: number | null; deadline: string | null; rules: string | null;
-  competitor_match: boolean | null; exclusions: { name: string; quote: string | null }[]; evidence: Evidence;
+  competitor_match: boolean | null; exclusions: { name: string; quote: string | null }[]; conditions: string[]; evidence: Evidence;
 }
 export interface EligibilityResult {
   outcome: "identified" | "not_identified" | "inconclusive";
-  reason: "within_window" | "window_closed" | "no_time_limit" | "not_determined";
+  reason: "within_window" | "window_closed" | "no_time_limit" | "category_needed" | "not_determined";
   retailer_id: string; retailer_name: string; purchase_date: string; channel: string;
   category: string | null; condition: string | null; deadline: string | null; days_left: number | null;
   window_days: number | null; facts: Fact[]; price_adjustment: Terms | null; confidence: Confidence;

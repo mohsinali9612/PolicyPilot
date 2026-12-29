@@ -182,6 +182,7 @@ export function PriceResults() {
             <p className="mt-2">Price-adjustment window: {t.window_days === null ? "not provided" : `${t.window_days} days`}</p>
             {t.rules && <p className="mt-2">{t.rules}</p>}
             <EvidenceBlock evidence={t.evidence} label="Price adjustment" />
+            {t.conditions.map((c) => <p key={c} className="mt-2 font-semibold">{c}</p>)}
             {t.exclusions.length > 0 && (
               <>
                 <h3 className="mt-5">Exclusions on record</h3>

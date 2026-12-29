@@ -111,6 +111,19 @@ def _exclusions(items: list[Json] | None) -> list[Exclusion]:
     return [Exclusion(name=i["name"], quote=i.get("quote")) for i in items or []]
 
 
+CONDITIONS = {
+    "excludes_final_sale": "Final-sale items are excluded.",
+    "excludes_prior_discount": "Items already bought at a discount are excluded.",
+    "once_per_item": "Only one price adjustment is allowed per item.",
+    "excludes_black_friday": "Black Friday purchases or prices are excluded.",
+}
+
+
+def _conditions(source: Json) -> list[str]:
+    """Only an explicit true is a condition; false and unknown say nothing."""
+    return [text for key, text in CONDITIONS.items() if source.get(key) is True]
+
+
 def _page(record: Json, covers: str) -> Json:
     pages = (record.get("source_watch") or {}).get("pages") or []
     return next((p for p in pages if p.get("covers") == covers), {})
@@ -139,7 +152,7 @@ def _window_fact(d: Json) -> PolicyFact:
     days = d["window_days"]
     anchor = d.get("window_anchor")
     state, value, note = "stated", None, None
-    if d["no_deadline"]:
+    if d["no_deadline"] and not d.get("category_windows"):
         state, value = "no_limit", "No time limit stated"
     elif days is not None:
         value = f"{days} days"
@@ -164,6 +177,7 @@ def _terms(d: Json) -> AdjustmentTerms:
         rules=d.get("price_adjustment_rules"),
         competitor_match=d.get("competitor_match"),
         exclusions=_exclusions(d.get("price_adjustment_excludes")),
+        conditions=_conditions(d),
         evidence=Evidence(
             quote=d.get("price_adjustment_quote"),
             url=_url(d.get("price_adjustment_url")),
@@ -187,6 +201,31 @@ def _category_facts(d: Json) -> list[PolicyFact]:
     ]
 
 
+def _holiday_facts(holiday: Json) -> list[PolicyFact]:
+    """Holiday terms only when the provider actually read some; never a placeholder date."""
+    status = holiday.get("status")
+    start, end = holiday.get("purchase_from"), holiday.get("purchase_to")
+    extended = holiday.get("extended_deadline")
+    evidence = Evidence(url=_url(holiday.get("source_url")), read_on=holiday.get("read_on"))
+    if status == "unreadable":
+        value, state = None, "not_checked"
+    elif status == "extended" and start and end:
+        value, state = f"Special terms for purchases from {start} to {end}", "stated"
+    elif status == "extended" and extended:
+        value, state = "Special holiday terms apply", "stated"
+    else:
+        return []
+    return [
+        PolicyFact(
+            label="Holiday return terms",
+            value=value,
+            state=state,
+            note=f"Extended deadline: {extended}." if extended and state == "stated" else None,
+            evidence=evidence,
+        )
+    ]
+
+
 def map_retailer(d: Json) -> RetailerDetail:
     terms = _terms(d)
     adj = terms.evidence
@@ -195,19 +234,7 @@ def map_retailer(d: Json) -> RetailerDetail:
     if member_days is not None:
         returns.append(_fact("Member return window", f"{member_days} days", d, "member_window_days"))
 
-    holiday = d.get("holiday_extension")
-    if holiday:
-        span = f"{holiday.get('purchase_from') or '?'} to {holiday.get('purchase_to') or '?'}"
-        returns.append(
-            PolicyFact(
-                label="Holiday return terms",
-                value=f"Special terms for purchases from {span}",
-                note=f"Extended deadline: {holiday['extended_deadline']}."
-                if holiday.get("extended_deadline")
-                else None,
-                evidence=Evidence(url=_url(holiday.get("source_url")), read_on=holiday.get("read_on")),
-            )
-        )
+    returns += _holiday_facts(d.get("holiday_extension") or {})
 
     fees = [
         _fact("Restocking fee", d.get("restocking_fee"), d, "restocking_fee"),
@@ -226,6 +253,7 @@ def map_retailer(d: Json) -> RetailerDetail:
         _fact("Price-adjustment window", window, d, "price_adjustment_days"),
         _fact("Matching rules", terms.rules, d, "price_adjustment_rules"),
         _fact("Competitor price match", terms.competitor_match, d, "competitor_match"),
+        *[PolicyFact(label="Condition", value=c, evidence=adj) for c in terms.conditions],
         *[
             PolicyFact(
                 label=f"Excluded: {e.name}",
@@ -248,7 +276,7 @@ def map_retailer(d: Json) -> RetailerDetail:
         currency=d.get("currency"),
         confidence=_confidence(d.get("confidence")),
         reviewed_on=d.get("reviewed"),
-        no_return_deadline=d["no_deadline"],
+        no_return_deadline=d["no_deadline"] and not d.get("category_windows"),
         categories=[
             Category(name=c["name"], days=c.get("days"), quote=c.get("quote"))
             for c in d.get("category_windows") or []
@@ -293,13 +321,24 @@ def map_eligibility(d: Json, record: Json, req: EligibilityRequest) -> Eligibili
     eligible = d["eligible"]
     deadline, days_left, window = d["deadline"], d["days_left"], d["window_days"]
     # Provider inconsistency: for no-deadline retailers this endpoint reports the
-    # price-adjustment window as the return window. A category rule is a real window.
-    unlimited = record["no_deadline"] and not req.category
+    # price-adjustment window as the return window. Only a category's own stated days are real.
+    chosen = next((c for c in record.get("category_windows") or [] if c["name"] == req.category), None)
+    unlimited = record["no_deadline"] and (chosen is None or chosen.get("days") is None)
     outcome: Literal["identified", "not_identified", "inconclusive"]
-    reason: Literal["within_window", "window_closed", "no_time_limit", "not_determined"]
-    if unlimited:
+    reason: Literal["within_window", "window_closed", "no_time_limit", "category_needed", "not_determined"]
+    # The provider also says so itself when the date it sends is the price-adjustment one.
+    borrowed = d.get("window_source") == "price_adjustment"
+    if unlimited or borrowed:
         deadline = days_left = window = None
-        outcome, reason = "inconclusive", "no_time_limit"
+    if unlimited:
+        # With category rules on record, "no general deadline" does not mean "no limit".
+        outcome = "inconclusive"
+        if not record.get("category_windows"):
+            reason = "no_time_limit"
+        else:
+            reason = "category_needed" if chosen is None else "not_determined"
+    elif borrowed:
+        outcome, reason = "inconclusive", "not_determined"
     elif eligible is True and d.get("applies") is not False:
         outcome, reason = "identified", "within_window"
     elif eligible is False and d.get("applies") is not False:
@@ -325,16 +364,18 @@ def map_eligibility(d: Json, record: Json, req: EligibilityRequest) -> Eligibili
 
     season = d.get("season")
     if season and d.get("window_source") == "season" and not unlimited:
-        until = dt.date.fromisoformat(season["claim_by"])
         window = None  # the standard day count does not describe a seasonal deadline
-        facts.insert(
-            0,
-            PolicyFact(
-                label="Seasonal return terms",
-                value=f"Returns for this purchase are accepted through {until.day} {until:%B %Y}.",
-                evidence=Evidence(quote=season.get("quote"), url=_url(season.get("source"))),
-            ),
-        )
+        # Quote the season only when it is what set the deadline, so the two dates can't disagree.
+        if season.get("claim_by") and season["claim_by"] == deadline:
+            until = dt.date.fromisoformat(deadline)
+            facts.insert(
+                0,
+                PolicyFact(
+                    label="Seasonal return terms",
+                    value=f"Returns for this purchase are accepted through {until.day} {until:%B %Y}.",
+                    evidence=Evidence(quote=season.get("quote"), url=_url(season.get("source"))),
+                ),
+            )
 
     pa = d.get("price_adjustment")
     terms = None
@@ -410,6 +451,7 @@ def map_price_check(d: Json, req: PriceCheckRequest) -> PriceCheckResult:
             window_days=pa.get("adjustment_window_days"),
             rules=pa.get("rules"),
             exclusions=_exclusions(pa.get("exclusions")),
+            conditions=_conditions(pa),
             evidence=Evidence(quote=pa.get("quote"), url=_url(pa.get("source")), read_on=pa.get("read_on")),
         )
     fb = d.get("fallback")

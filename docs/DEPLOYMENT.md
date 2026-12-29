@@ -5,7 +5,7 @@ Not deployed yet, and the Docker image has not been built (no Docker on the deve
 ## Before you publish
 
 - **Terms.** Pricemend's terms describe keyless and trial access as for evaluating Pricemend. Re-read https://pricemend.com/terms and decide whether your public demo fits.
-- **Trial limits.** A trial key has 200 calls in total and expires (yours on 2027-01-10). After that the demo can only show limit or access errors. A search or retailer page costs 1 call; a return check costs 2; a price check costs 1 or 2; each Developer Lab execution costs up to 1.
+- **Trial limits.** A trial key has 200 calls in total and expires (yours on 2027-01-10). After that the demo can only show limit or access errors. A search or retailer page costs 1 call; a return check costs 2; a price check costs 1 or 2; each Developer Lab execution costs up to 1, as does loading its tool list (cached for 5 minutes). If the host's proxy strips `Content-Length`, every check is refused.
 - **Public access.** There is no login: anyone with the URL can spend the quota, up to the daily cap.
 
 ## Build and run
@@ -18,7 +18,7 @@ docker build -t policypilot .
 docker run --rm -p 8000:8000 --env-file .env policypilot
 ```
 
-`--env-file` passes your local key to the container at run time; it is never baked into the image. That file may set `APP_ENV=development`, which would expose the API docs, so set the variables below explicitly on a real host.
+Check that `.env` has no `DAILY_PROVIDER_CALL_LIMIT=0` line, which would remove the cap. `--env-file` passes your local key to the container at run time; it is never baked into the image. That file may set `APP_ENV=development`, which would expose the API docs, so set the variables below explicitly on a real host.
 
 ## Host settings
 

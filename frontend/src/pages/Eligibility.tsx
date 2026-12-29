@@ -132,6 +132,9 @@ function heading(r: EligibilityResult): [string, string, string] {
   if (r.reason === "no_time_limit")
     return ["No return deadline is published.",
       "This retailer states no time limit on returns, so PolicyPilot shows no deadline. The retailer may still judge each return individually.", "bg-info-bg"];
+  if (r.reason === "category_needed")
+    return ["The return window depends on the item category.",
+      "Run the check again and choose the item's category. If it isn't listed, read the retailer's policy. PolicyPilot shows no deadline here.", "bg-warning-bg"];
   return ["We couldn't determine the outcome.", "The available policy information doesn't support a definite answer. This is not a refusal.", "bg-warning-bg"];
 }
 
@@ -179,6 +182,7 @@ export function EligibilityResults() {
           </p>
           {pa.window_days !== null && <p>Price-adjustment window: {pa.window_days} days{pa.deadline && ` (to ${formatDate(pa.deadline)})`}. This is not the return deadline.</p>}
           {pa.rules && <p className="mt-2 text-moss">{pa.rules}</p>}
+          {pa.conditions.map((c) => <p key={c} className="mt-2 font-semibold">{c}</p>)}
           <EvidenceBlock evidence={pa.evidence} label="Price adjustment" />
         </section>
       )}

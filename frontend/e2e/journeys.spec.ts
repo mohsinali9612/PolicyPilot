@@ -82,6 +82,7 @@ test("price check: pick retailer in the wizard, edit, submit once", async ({ pag
   await expect(page.getByLabel(/Price now/)).toHaveValue("80");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Check price adjustment" }).click();
+  await expect(page.getByText("Final-sale items are excluded.")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A potential price-adjustment opportunity was identified.");
   expect(submissions).toBe(1);
   await expectAccessible(page);
